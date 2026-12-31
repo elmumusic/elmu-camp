@@ -19,12 +19,12 @@ window.ElmuAuth = (() => {
     asking = new Promise(res => {
       const d = document.createElement('dialog'); d.setAttribute('aria-labelledby', 'au-t');
       d.style.cssText = 'border:0;border-radius:18px;padding:22px 24px;width:min(380px,92vw);color:#1f2328;background:#fff;box-shadow:0 24px 60px rgba(20,16,40,.28)';
-      const I = 'font:inherit;font-size:16px;width:100%;min-height:46px;border:1px solid #dbe6f0;border-radius:10px;padding:8px 12px;color:inherit;background:#fff';
-      d.innerHTML = `<form style="display:grid;gap:12px"><h3 id="au-t" style="font-size:20px">고치려면 비밀번호가 필요해요</h3><p style="margin:0;font-size:14.5px;color:#5a6573">${set ? '아직 비밀번호가 없어요. <a href="board.html" target="_blank" rel="noopener" style="color:#2474b8;font-weight:700">캠프 시간표</a>를 열어 관리자 비밀번호를 먼저 정해 주세요.' : '관리자나 선생님 비밀번호를 넣어 주세요. 보기만 할 때는 필요 없어요.'}</p>
+      const I = 'font:inherit;font-size:16px;width:100%;min-height:46px;border:1px solid #DAE9DF;border-radius:10px;padding:8px 12px;color:inherit;background:#fff';
+      d.innerHTML = `<form style="display:grid;gap:12px"><h3 id="au-t" style="font-size:20px">고치려면 비밀번호가 필요해요</h3><p style="margin:0;font-size:14.5px;color:#56695D">${set ? '아직 비밀번호가 없어요. <a href="board.html" target="_blank" rel="noopener" style="color:#0C8553;font-weight:700">캠프 시간표</a>를 열어 관리자 비밀번호를 먼저 정해 주세요.' : '관리자나 선생님 비밀번호를 넣어 주세요. 보기만 할 때는 필요 없어요.'}</p>
 <label style="display:grid;gap:4px;font-size:14px;font-weight:700">비밀번호<input type="password" maxlength="60" autocomplete="current-password" style="${I}"></label>
 <label style="display:flex;gap:8px;align-items:center;font-size:14.5px"><input type="checkbox" checked style="width:18px;height:18px">이 기기에서 기억하기</label>
 <p role="alert" style="margin:0;min-height:22px;font-size:14px;font-weight:700;color:#c4002b"></p>
-<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button">취소</button><button type="submit" style="background:#2474b8;color:#fff;border:0;font-weight:700;padding:10px 20px">확인</button></div></form>`;
+<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button">취소</button><button type="submit" style="background:#0C8553;color:#fff;border:0;font-weight:700;padding:10px 20px">확인</button></div></form>`;
       const [pw, keep] = d.querySelectorAll('input'), err = d.querySelector('[role=alert]'), go = d.querySelector('[type=submit]');
       let out = ''; const end = v => { out = v; d.close(); };
       d.addEventListener('close', () => { d.remove(); asking = null; res(out); });

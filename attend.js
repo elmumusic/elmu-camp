@@ -125,40 +125,40 @@
     const D = DAYS.filter(d => !m || d.m === m), G = groups(), n = S.students.length, wide = !m;
     const W = wide ? 3508 : 2480, H = wide ? 2480 : 3508, M = wide ? 100 : 110, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle';
-    const tx = (t, x, y, w, z, b, c = '#16324a', al = 'center') => { t = String(t == null ? '' : t); if (!t) return; g.fillStyle = c; g.textAlign = al; g.font = `${b} ${z}px ${FF}`; const r = g.measureText(t).width; if (w && r > w) g.font = `${b} ${Math.floor(z * w / r)}px ${FF}`; g.fillText(t, x, y + z * .04); };
+    const tx = (t, x, y, w, z, b, c = '#0B3923', al = 'center') => { t = String(t == null ? '' : t); if (!t) return; g.fillStyle = c; g.textAlign = al; g.font = `${b} ${z}px ${FF}`; const r = g.measureText(t).width; if (w && r > w) g.font = `${b} ${Math.floor(z * w / r)}px ${FF}`; g.fillText(t, x, y + z * .04); };
     // 제목
     const now = new Date(), stamp = `${now.getMonth() + 1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())} 저장`;
-    tx('엘뮤 작곡 캠프 출석부', M, M + 38, 0, 74, 800, '#16324a', 'left');
-    tx(m === 1 ? '2027년 1월 4일 – 1월 29일' : m === 2 ? '2027년 2월 15일 – 2월 26일' : '2027년 1월 4일 – 1월 29일, 2월 15일 – 2월 26일', M, M + 112, 0, 36, 500, '#5c7386', 'left');
-    let lx = W - M; [['N', '예정된 불참'], ['X', '결석'], ['L', '지각'], ['O', '출석']].forEach(([k, t]) => { g.font = `600 32px ${FF}`; const w = g.measureText(t).width; tx(t, lx, M + 112, 0, 32, 600, '#5c7386', 'right'); mark(k, lx - w - 34, M + 112, 32); lx -= w + 92; });
+    tx('엘뮤 작곡 캠프 출석부', M, M + 38, 0, 74, 800, '#0B3923', 'left');
+    tx(m === 1 ? '2027년 1월 4일 – 1월 29일' : m === 2 ? '2027년 2월 15일 – 2월 26일' : '2027년 1월 4일 – 1월 29일, 2월 15일 – 2월 26일', M, M + 112, 0, 36, 500, '#597866', 'left');
+    let lx = W - M; [['N', '예정된 불참'], ['X', '결석'], ['L', '지각'], ['O', '출석']].forEach(([k, t]) => { g.font = `600 32px ${FF}`; const w = g.measureText(t).width; tx(t, lx, M + 112, 0, 32, 600, '#597866', 'right'); mark(k, lx - w - 34, M + 112, 32); lx -= w + 92; });
     // 표 크기
     const C = wide ? [['no.', 84], ['학년', 104], ['학생명', 178], ['참고사항', 226], ['피아노|연습시간', 128]] : [['no.', 84], ['학년', 104], ['학생명', 204], ['참고사항', 236], ['피아노|연습시간', 132]];
     const T = M + 172, HH = wide ? 104 : 116, FOOT = 58, gap = wide ? 13 : 18, fixed = C.reduce((a, c) => a + c[1], 0), cw = (W - M * 2 - fixed) / D.length;
     const rh = Math.min(wide ? 62 : 86, (H - T - HH - M - FOOT - gap * (G.length - 1)) / (n + 1)), z = Math.min(wide ? 35 : 42, rh * .62), L = M, R = W - M, X0 = L + fixed;
-    function mark(k, x, y, s) { const r = s * .42; g.lineWidth = Math.max(4, s * .11); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); if (k === 'O') { g.strokeStyle = '#1b6fb8'; g.arc(x, y, r, 0, 7); } else if (k === 'L') { g.strokeStyle = '#b86a00'; g.moveTo(x, y - r); g.lineTo(x + r * 1.05, y + r * .8); g.lineTo(x - r * 1.05, y + r * .8); g.closePath(); } else if (k === 'X') { g.strokeStyle = '#c8102e'; g.moveTo(x - r * .85, y - r * .85); g.lineTo(x + r * .85, y + r * .85); g.moveTo(x + r * .85, y - r * .85); g.lineTo(x - r * .85, y + r * .85); } else { g.fillStyle = '#e3e9ee'; g.fillRect(x - s * .62, y - s * .55, s * 1.24, s * 1.1); g.strokeStyle = '#7b8c99'; g.lineWidth = Math.max(3, s * .08); const q = r * .5; g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); } g.stroke(); }
+    function mark(k, x, y, s) { const r = s * .42; g.lineWidth = Math.max(4, s * .11); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); if (k === 'O') { g.strokeStyle = '#1b6fb8'; g.arc(x, y, r, 0, 7); } else if (k === 'L') { g.strokeStyle = '#b86a00'; g.moveTo(x, y - r); g.lineTo(x + r * 1.05, y + r * .8); g.lineTo(x - r * 1.05, y + r * .8); g.closePath(); } else if (k === 'X') { g.strokeStyle = '#c8102e'; g.moveTo(x - r * .85, y - r * .85); g.lineTo(x + r * .85, y + r * .85); g.moveTo(x + r * .85, y - r * .85); g.lineTo(x - r * .85, y + r * .85); } else { g.fillStyle = '#E0ECE4'; g.fillRect(x - s * .62, y - s * .55, s * 1.24, s * 1.1); g.strokeStyle = '#7A9082'; g.lineWidth = Math.max(3, s * .08); const q = r * .5; g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); } g.stroke(); }
     // 머리줄
-    g.fillStyle = '#1e5b8c'; g.fillRect(L, T, R - L, HH); let x = L;
+    g.fillStyle = '#036840'; g.fillRect(L, T, R - L, HH); let x = L;
     C.forEach(([t, w]) => { const p = t.split('|'); p.forEach((q, i) => tx(q, x + w / 2, T + HH / 2 + (i - (p.length - 1) / 2) * 38, w - 12, p.length > 1 ? 30 : 34, 700, '#fff')); x += w; });
-    D.forEach((d, i) => { tx(d.t, X0 + cw * (i + .5), T + HH / 2 - 20, cw - 22, 34, 700, '#fff'); tx(d.w, X0 + cw * (i + .5), T + HH / 2 + 22, cw - 8, 29, 500, '#d6e9f8'); });
+    D.forEach((d, i) => { tx(d.t, X0 + cw * (i + .5), T + HH / 2 - 20, cw - 22, 34, 700, '#fff'); tx(d.w, X0 + cw * (i + .5), T + HH / 2 + 22, cw - 8, 29, 500, '#D5EDDE'); });
     // 학생
     let y = T + HH, no = 0; const segs = [];
     G.forEach(([gr, list], gi) => {
-      if (gi) { g.fillStyle = '#cfe3f2'; g.fillRect(L, y, R - L, gap); y += gap; } const y0 = y;
+      if (gi) { g.fillStyle = '#CEE7D7'; g.fillRect(L, y, R - L, gap); y += gap; } const y0 = y;
       list.forEach((s, li) => {
-        const my = y + rh / 2; let cx = L; const put = [[++no, z * .82, 500, '#5c7386'], [li ? '' : gr, z, 700, '#1e5b8c'], [s.n, z * 1.04, 700], [s.r, z * .82, 500, '#5c7386'], [s.p, z * .94, 500]];
+        const my = y + rh / 2; let cx = L; const put = [[++no, z * .82, 500, '#597866'], [li ? '' : gr, z, 700, '#036840'], [s.n, z * 1.04, 700], [s.r, z * .82, 500, '#597866'], [s.p, z * .94, 500]];
         put.forEach(([t, zz, b, c], i) => { tx(t, cx + C[i][1] / 2, my, C[i][1] - 14, Math.round(zz), b, c); cx += C[i][1]; });
-        D.forEach((d, i) => { const v = val(d.k, s.n); if (!v) return; if (v === 'N') { g.fillStyle = '#e3e9ee'; g.fillRect(X0 + cw * i, y, cw, rh); } mark(v, X0 + cw * (i + .5), my, Math.min(rh, cw) * .62); });
-        y += rh; g.fillStyle = '#c3d3df'; if (li < list.length - 1) { g.fillRect(L, y - 1, C[0][1], 2); g.fillRect(L + C[0][1] + C[1][1], y - 1, R - L - C[0][1] - C[1][1], 2); }
+        D.forEach((d, i) => { const v = val(d.k, s.n); if (!v) return; if (v === 'N') { g.fillStyle = '#E0ECE4'; g.fillRect(X0 + cw * i, y, cw, rh); } mark(v, X0 + cw * (i + .5), my, Math.min(rh, cw) * .62); });
+        y += rh; g.fillStyle = '#C2D6CA'; if (li < list.length - 1) { g.fillRect(L, y - 1, C[0][1], 2); g.fillRect(L + C[0][1] + C[1][1], y - 1, R - L - C[0][1] - C[1][1], 2); }
       });
       segs.push([y0, y]);
     });
     // 온 학생
-    const yt = y; g.fillStyle = '#edf5fb'; g.fillRect(L, y, R - L, rh); tx('온 학생', L + (C[0][1] + C[1][1] + C[2][1]) / 2, y + rh / 2, 0, Math.round(z * .94), 700, '#1e5b8c');
-    D.forEach((d, i) => { const c = count(d.k); tx(c.O + c.L || '', X0 + cw * (i + .5), y + rh / 2, cw - 6, Math.round(z * .94), 700, '#1e5b8c'); }); y += rh; segs.push([yt, y]);
+    const yt = y; g.fillStyle = '#E9F8EF'; g.fillRect(L, y, R - L, rh); tx('온 학생', L + (C[0][1] + C[1][1] + C[2][1]) / 2, y + rh / 2, 0, Math.round(z * .94), 700, '#036840');
+    D.forEach((d, i) => { const c = count(d.k); tx(c.O + c.L || '', X0 + cw * (i + .5), y + rh / 2, cw - 6, Math.round(z * .94), 700, '#036840'); }); y += rh; segs.push([yt, y]);
     // 세로줄: 주가 바뀌는 곳은 굵게
-    segs.forEach(([a, b]) => { const tot = a === yt; let vx = L; g.fillStyle = '#c3d3df'; C.forEach(([, w], i) => { vx += w; if (i < C.length - 1 && !(tot && i < 3)) g.fillRect(vx - 1, a, 2, b - a); }); D.forEach((d, i) => { const k = d.mon || !i; g.fillStyle = k ? '#1e5b8c' : '#c3d3df'; g.fillRect(X0 + cw * i - (k ? 2 : 1), a, k ? 4 : 2, b - a); }); });
-    g.fillStyle = '#1e5b8c'; g.fillRect(L, yt - 2, R - L, 4); g.strokeStyle = '#1e5b8c'; g.lineWidth = 5; g.strokeRect(L, T, R - L, y - T);
-    tx(stamp, R, y + 40, 0, 27, 500, '#5c7386', 'right');
+    segs.forEach(([a, b]) => { const tot = a === yt; let vx = L; g.fillStyle = '#C2D6CA'; C.forEach(([, w], i) => { vx += w; if (i < C.length - 1 && !(tot && i < 3)) g.fillRect(vx - 1, a, 2, b - a); }); D.forEach((d, i) => { const k = d.mon || !i; g.fillStyle = k ? '#036840' : '#C2D6CA'; g.fillRect(X0 + cw * i - (k ? 2 : 1), a, k ? 4 : 2, b - a); }); });
+    g.fillStyle = '#036840'; g.fillRect(L, yt - 2, R - L, 4); g.strokeStyle = '#036840'; g.lineWidth = 5; g.strokeRect(L, T, R - L, y - T);
+    tx(stamp, R, y + 40, 0, 27, 500, '#597866', 'right');
     return cv;
   }
   async function toPdf(cv, title) { // 그림 한 장짜리 PDF

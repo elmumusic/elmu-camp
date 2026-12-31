@@ -17,12 +17,12 @@ window.ElmuWhole = (() => {
   }
   const cols = (L, n, c) => L.some(l => +l.c === +c && +l.d === 5 && (l.st || []).includes(n)) ? 6 : 5;
   const each = (L, n, c) => { const N = cols(L, n, c); return Array.from({ length: CAMPS[c].weeks }, (_, i) => Array.from({ length: N }, (_, d) => ({ w: i + 1, d, x: dateOf(c, i + 1, d), O: dayOf(L, n, c, i + 1, d) }))); };
-  const CSS = `.wh{padding:12px 8px 96px;display:grid;gap:10px;word-break:keep-all}.wh h3{margin:0 4px;font-size:18px;font-weight:800;color:#16324a}.wh h3 small{font-size:13px;font-weight:600;color:#5c6b78;margin-left:6px}
-.wh .wg{display:grid;gap:3px}.wh .wd{background:#1e5b8c;color:#fff;font-size:13px;font-weight:700;text-align:center;border-radius:6px;padding:3px 0}
-.wh .wc{font:inherit;color:#16324a;text-align:left;background:#fff;border:1px solid #d6e4ee;border-radius:9px;padding:4px 3px 5px;min-width:0;min-height:74px;display:flex;flex-direction:column;gap:3px;cursor:pointer;line-height:1.25;height:auto}.wh .wc:focus-visible{outline:2px solid #1e5b8c;outline-offset:1px}
-.wh .wc>b{font-size:14px;font-weight:800;padding:0 2px}.wh .wc.no{background:#f4f8fb}.wh .wc.no>b{color:#9aa8b3;font-weight:600}.wh .wc.now{border:2px solid #1e5b8c}
+  const CSS = `.wh{padding:12px 8px 96px;display:grid;gap:10px;word-break:keep-all}.wh h3{margin:0 4px;font-size:18px;font-weight:800;color:#0B3923}.wh h3 small{font-size:13px;font-weight:600;color:#5A6F62;margin-left:6px}
+.wh .wg{display:grid;gap:3px}.wh .wd{background:#036840;color:#fff;font-size:13px;font-weight:700;text-align:center;border-radius:6px;padding:3px 0}
+.wh .wc{font:inherit;color:#0B3923;text-align:left;background:#fff;border:1px solid #D6E7DC;border-radius:9px;padding:4px 3px 5px;min-width:0;min-height:74px;display:flex;flex-direction:column;gap:3px;cursor:pointer;line-height:1.25;height:auto}.wh .wc:focus-visible{outline:2px solid #036840;outline-offset:1px}
+.wh .wc>b{font-size:14px;font-weight:800;padding:0 2px}.wh .wc.no{background:#f4f8fb}.wh .wc.no>b{color:#99ABA0;font-weight:600}.wh .wc.now{border:2px solid #036840}
 .wh .wc span{display:block;border-radius:5px;padding:3px 3px 4px;background:var(--f);color:var(--t);font-size:11px;letter-spacing:-.03em;overflow-wrap:anywhere}.wh .wc span b{display:block;font-size:11.5px;font-weight:800}.wh .wc span small{display:block;font-size:10.5px;opacity:.85}.wh .wc i{display:none;font-style:normal}
-.wh .wa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wh .we{margin:8px 4px;color:#5c6b78}
+.wh .wa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wh .we{margin:8px 4px;color:#5A6F62}
 @media (min-width:640px){.wh{padding:14px 20px 40px}.wh .wg{gap:6px}.wh .wc{padding:7px;min-height:104px}.wh .wc span{padding:4px 7px 5px;font-size:13.5px;letter-spacing:-.01em}.wh .wc i{display:inline}.wh .wc span b{font-size:13.5px}.wh .wc span small{font-size:12px}}`;
   let css = false;
   /* o: { lessons, name, camp, col(과목) → [선, 바탕, 글자], roomL(방), title } */
@@ -47,12 +47,12 @@ window.ElmuWhole = (() => {
     const Z = rows.map(r => { const C = r.map(z => ({ z, B: z.O.map(box) })); return { C, h: Math.max(...C.map(c => 48 + c.B.reduce((a, b) => a + b.h + 6, 0) + 4), 90) }; });
     const TOP = 96, HD = 40, H = M + TOP + HD + G + Z.reduce((a, r) => a + r.h + G, 0) - G + M; cv.width = WD * R; cv.height = Math.round(H * R); g.scale(R, R);
     const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-    g.fillStyle = '#EDF5FB'; g.fillRect(0, 0, WD, H); g.textBaseline = 'top'; g.fillStyle = '#16324A'; F(800, 44); g.fillText(o.name, M, M - 4); const nw = g.measureText(o.name).width;
-    g.fillStyle = '#1E5B8C'; F(700, 26); g.fillText(`${o.camp}월 캠프 전체 일정`, M + nw + 18, M + 13); g.textAlign = 'right'; g.fillStyle = '#5C6B78'; F(600, 21); g.fillText(`2027 엘뮤 작곡 캠프 · ${range(o.camp)}`, WD - M, M + 17);
+    g.fillStyle = '#E9F8EF'; g.fillRect(0, 0, WD, H); g.textBaseline = 'top'; g.fillStyle = '#0B3923'; F(800, 44); g.fillText(o.name, M, M - 4); const nw = g.measureText(o.name).width;
+    g.fillStyle = '#036840'; F(700, 26); g.fillText(`${o.camp}월 캠프 전체 일정`, M + nw + 18, M + 13); g.textAlign = 'right'; g.fillStyle = '#5A6F62'; F(600, 21); g.fillText(`2027 엘뮤 작곡 캠프 · ${range(o.camp)}`, WD - M, M + 17);
     let y = M + TOP - 20; const X = i => M + i * (cw + G); g.textAlign = 'center';
-    for (let i = 0; i < N; i++) { rr(X(i), y, cw, HD, 10); g.fillStyle = '#1E5B8C'; g.fill(); g.fillStyle = '#fff'; F(700, 21); g.fillText(DN[i], X(i) + cw / 2, y + 9); } y += HD + G; g.textAlign = 'left';
+    for (let i = 0; i < N; i++) { rr(X(i), y, cw, HD, 10); g.fillStyle = '#036840'; g.fill(); g.fillStyle = '#fff'; F(700, 21); g.fillText(DN[i], X(i) + cw / 2, y + 9); } y += HD + G; g.textAlign = 'left';
     Z.forEach(r => { r.C.forEach((c, i) => {
-      rr(X(i), y, cw, r.h, 12); g.fillStyle = c.B.length ? '#fff' : '#F6FAFD'; g.fill(); g.strokeStyle = '#D6E4EE'; g.lineWidth = 1; g.stroke(); g.fillStyle = c.B.length ? '#16324A' : '#9AA8B3'; F(800, 25); g.fillText(md(c.z.x), X(i) + P + 2, y + 12); let t = y + 46;
+      rr(X(i), y, cw, r.h, 12); g.fillStyle = c.B.length ? '#fff' : '#F6FAFD'; g.fill(); g.strokeStyle = '#D6E7DC'; g.lineWidth = 1; g.stroke(); g.fillStyle = c.B.length ? '#0B3923' : '#99ABA0'; F(800, 25); g.fillText(md(c.z.x), X(i) + P + 2, y + 12); let t = y + 46;
       c.B.forEach(b => { const [, f, k] = o.col(b.p.l.sub); rr(X(i) + P, t, cw - P * 2, b.h, 8); g.fillStyle = f; g.fill(); g.fillStyle = k; let q = t + 8; F(800, 19); g.fillText(`${fmt(b.p.s)}–${fmt(b.p.e)}`, X(i) + P + 8, q); q += 24; F(700, 20); b.a.forEach(s => { g.fillText(s, X(i) + P + 8, q); q += 25; }); F(500, 17); b.b.forEach(s => { g.fillText(s, X(i) + P + 8, q); q += 22; }); t += b.h + 6; });
     }); y += r.h + G; });
     return new Promise(ok => cv.toBlob(ok, 'image/jpeg', .93));

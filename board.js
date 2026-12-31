@@ -240,7 +240,7 @@
     }
     if (!pendEmpty() && ok) { clearTimeout(flushT); flushT = setTimeout(flush, 300); }
   }
-  const BUILD = '20261231d';
+  const BUILD = '20261231e';
   let buildAt = 0;
   async function checkBuild() {
     if (Date.now() - buildAt < 60000) return;
@@ -363,7 +363,7 @@
     const { W, cols, used } = rtData(), P = 60, rw = 170, cw = Math.max(190, Math.min(260, 1700 / cols.length)), rh = 78, fl = byFloor(used);
     const cv = document.createElement('canvas'), g = cv.getContext('2d');
     cv.width = P * 2 + rw + cw * cols.length; cv.height = 330 + used.length * rh + fl.length * 50;
-    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#111'; g.fillRect(0, 0, cv.width, 14);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#036840'; g.fillRect(0, 0, cv.width, 14);
     g.font = `800 58px ${FONT}`; g.fillText('방 시간표', P, 105);
     g.fillStyle = '#666'; g.font = `500 30px ${FONT}`; g.fillText(`${CAMPS[V.camp].name} ${V.wk}주 · ${datesTxt(V.camp, V.day)} (${DAYS[V.day]}) · ELMU 작곡입시`, P, 155);
     let y = 235; g.fillStyle = '#111'; g.font = `700 26px ${FONT}`; cols.forEach((c, i) => g.fillText(`${fmt(c[0])}–${fmt(c[1])}`, P + rw + i * cw + 8, y - 16)); g.fillRect(P, y, cv.width - P * 2, 3);
@@ -445,18 +445,18 @@ ${D.L.length ? `<div class="al-sc"><div class="al-g" style="grid-template-column
     const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = wd + P * 2; cv.height = y0 + H + 70;
     const tx = (t, x, yy, f, c, al = 'left') => { g.font = f + ' ' + FONT; g.fillStyle = c; g.textAlign = al; g.fillText(t, x, yy); g.textAlign = 'left'; };
     g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
-    tx(alDate(), cv.width / 2, 78, '800 48px', '#16324A', 'center'); tx(`ELMU 작곡입시 · ${CAMPS[V.camp].name} ${V.wk}주 전체 시간표${supOf(V.camp, V.wk, V.day) ? ' · 피아노 선생님 ' + supOf(V.camp, V.wk, V.day) : ''}`, cv.width / 2, 118, '500 24px', '#5C7386', 'center');
+    tx(alDate(), cv.width / 2, 78, '800 48px', '#0B3923', 'center'); tx(`ELMU 작곡입시 · ${CAMPS[V.camp].name} ${V.wk}주 전체 시간표${supOf(V.camp, V.wk, V.day) ? ' · 피아노 선생님 ' + supOf(V.camp, V.wk, V.day) : ''}`, cv.width / 2, 118, '500 24px', '#597866', 'center');
     let x = P;
     D.floors.forEach(([f, rs]) => {
       const w = TW + rs.reduce((b, r) => b + CW[r.k], 0);
-      tx(f, x + 4, 160, '800 24px', '#1E5B8C');
-      const axis = xx => { g.fillStyle = '#48667E'; g.fillRect(xx, 172, TW - 3, y0 - 175); tx('시간', xx + TW / 2 - 1, 228, '700 22px', '#fff', 'center'); for (let m = D.t0; m < D.t1; m += 30) { g.fillStyle = m % 60 ? '#EDF4FA' : '#fff'; g.fillRect(xx, y(m), w, PH / 2); g.fillStyle = m % 60 ? '#DCE8F1' : '#B9CCDB'; g.fillRect(xx, y(m), w, m % 60 ? 1 : 2); tx(fmt(m), xx + TW / 2 - 1, y(m) + 44, m % 60 ? '500 19px' : '800 21px', m % 60 ? '#6A8092' : '#16324A', 'center'); } };
+      tx(f, x + 4, 160, '800 24px', '#036840');
+      const axis = xx => { g.fillStyle = '#446D55'; g.fillRect(xx, 172, TW - 3, y0 - 175); tx('시간', xx + TW / 2 - 1, 228, '700 22px', '#fff', 'center'); for (let m = D.t0; m < D.t1; m += 30) { g.fillStyle = m % 60 ? '#E9F7EE' : '#fff'; g.fillRect(xx, y(m), w, PH / 2); g.fillStyle = m % 60 ? '#DBEAE1' : '#B8D0C1'; g.fillRect(xx, y(m), w, m % 60 ? 1 : 2); tx(fmt(m), xx + TW / 2 - 1, y(m) + 44, m % 60 ? '500 19px' : '800 21px', m % 60 ? '#688573' : '#0B3923', 'center'); } };
       axis(x); let cx = x + TW;
       rs.forEach(r => {
-        const cw = CW[r.k]; g.fillStyle = r.k === 'e' ? '#C6D6E2' : '#1E5B8C'; g.fillRect(cx, 172, cw - 3, y0 - 175);
+        const cw = CW[r.k]; g.fillStyle = r.k === 'e' ? '#C5D9CD' : '#036840'; g.fillRect(cx, 172, cw - 3, y0 - 175);
         const lines = [r.r.replace(/[호방]$/, ''), ...(r.k === 'w' ? (r.tc.length ? [r.tc.join(' · ')] : []) : r.tc)].slice(0, 3);
-        lines.forEach((t, i) => tx(fit((g.font = `${i ? 600 : 800} ${i ? 20 : 24}px ${FONT}`, g), t, cw - 8), cx + cw / 2 - 1, 228 - (lines.length - 1) * 13 + i * 27, i ? '600 20px' : r.k === 'e' ? '600 19px' : '800 24px', r.k === 'e' ? '#506779' : '#fff', 'center'));
-        g.fillStyle = '#A9C0D1'; g.fillRect(cx - 3, y0, 3, H);
+        lines.forEach((t, i) => tx(fit((g.font = `${i ? 600 : 800} ${i ? 20 : 24}px ${FONT}`, g), t, cw - 8), cx + cw / 2 - 1, 228 - (lines.length - 1) * 13 + i * 27, i ? '600 20px' : r.k === 'e' ? '600 19px' : '800 24px', r.k === 'e' ? '#4E6C5A' : '#fff', 'center'));
+        g.fillStyle = '#A8C5B3'; g.fillRect(cx - 3, y0, 3, H);
         const ln = lanes(r.L);
         r.L.forEach(l => {
           const { k, n } = ln.get(l.id), [a, b, t] = col(l.sub), one = (l.st || []).length <= 2, bw = (cw - 3) / n - 8, bx = cx + 4 + k * (cw - 3) / n, by = y(l.s) + 3, bh = y(l.e) - y(l.s) - 6;
@@ -464,10 +464,10 @@ ${D.L.length ? `<div class="al-sc"><div class="al-g" style="grid-template-column
           g.save(); rr(g, bx, by, bw, bh, 8); g.clip();
           const tm = `${fmt(l.s)}–${fmt(l.e)}`;
           if (one) {
-            putText(g, [{ t: (l.st || []).length ? l.st : title(l).split(' '), j: ' ', f: 800, z: 25, c: '#111' }, { t: alSub(l).split('/'), j: '/', f: 600, z: 19, c: t }, { t: [tm], j: '', f: 500, z: 17, c: '#5C6B78' }], bx + 11, by + 8, bw - 18, bh - 12);
+            putText(g, [{ t: (l.st || []).length ? l.st : title(l).split(' '), j: ' ', f: 800, z: 25, c: '#111' }, { t: alSub(l).split('/'), j: '/', f: 600, z: 19, c: t }, { t: [tm], j: '', f: 500, z: 17, c: '#5A6F62' }], bx + 11, by + 8, bw - 18, bh - 12);
           } else {
             const tt = title(l).replace('그룹 청음', '청음').replace(/^특강 /, '특강 · '); tx(tt, bx + 12, by + 33, '800 25px', '#111'); const w1 = g.measureText(tt).width;
-            tx(`${l.st.length}명`, bx + 20 + w1, by + 33, '700 20px', t); tx(tm, bx + bw - 12, by + (w1 > bw - 210 ? 60 : 33), '600 18px', '#5C6B78', 'right');
+            tx(`${l.st.length}명`, bx + 20 + w1, by + 33, '700 20px', t); tx(tm, bx + bw - 12, by + (w1 > bw - 210 ? 60 : 33), '600 18px', '#5A6F62', 'right');
             let nx = bx + 12, ny = by + (w1 > bw - 210 ? 89 : 62); const put = (s, f, c) => { g.font = `${f} ${FONT}`; const w = g.measureText(s).width; if (nx + w > bx + bw - 10) { nx = bx + 12; ny += 27; } if (ny < by + bh) tx(s, nx, ny, f, c); nx += w + 12; };
             if (l.tc) put(`${l.tc} 선생님`, '800 20px', t); l.st.forEach(s => put(s, '500 20px', '#222'));
           }
@@ -477,7 +477,7 @@ ${D.L.length ? `<div class="al-sc"><div class="al-g" style="grid-template-column
       });
       x += w;
     });
-    g.strokeStyle = '#A9C0D1'; g.lineWidth = 3; g.strokeRect(P, y0, wd, H);
+    g.strokeStyle = '#A8C5B3'; g.lineWidth = 3; g.strokeRect(P, y0, wd, H);
     tx('※ 강의실은 바뀔 수 있어요. 수업 전에 꼭 확인해 주세요.', P, y0 + H + 42, '600 21px', '#e4002b');
     return cv;
   }
