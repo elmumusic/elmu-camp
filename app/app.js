@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const URL0 = window.ELMU_API; // config.js 에서 정해요
-  const BUILD = '20261231d'; // index.html 의 app.js?v= 와 version.json 도 같이 바꿔요
+  const BUILD = '20261231e'; // index.html 의 app.js?v= 와 version.json 도 같이 바꿔요
   const DEMO = new URLSearchParams(location.search).get('demo'); // 연습 화면: 가짜 이름, 저장 안 됨
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -525,14 +525,14 @@ ${DEMO ? '' : '<button type="button" class="btn big" id="m-out">나가기</butto
     const g = cv.getContext('2d'); g.scale(SC, SC);
     const y = m => y0 + (m - spec.t0) / 60 * PH;
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#16324A'; g.textBaseline = 'middle'; g.font = `800 24px ${FONT}`; g.fillText(spec.title, PAD, PAD + 22);
-    g.fillStyle = '#1E5B8C'; g.fillRect(PAD, PAD + TOP, W - PAD * 2, HD);
-    g.fillStyle = '#F4F9FD'; g.fillRect(PAD, y0, TW, H - y0 - PAD);
+    g.fillStyle = '#0B3923'; g.textBaseline = 'middle'; g.font = `800 24px ${FONT}`; g.fillText(spec.title, PAD, PAD + 22);
+    g.fillStyle = '#036840'; g.fillRect(PAD, PAD + TOP, W - PAD * 2, HD);
+    g.fillStyle = '#F2FBF5'; g.fillRect(PAD, y0, TW, H - y0 - PAD);
     let x = PAD + TW; const xs = [];
     g.font = `800 15px ${FONT}`; g.textAlign = 'center';
     spec.cols.forEach(c => { xs.push(x); g.fillStyle = '#fff'; g.fillText(c.label, x + c.w / 2, PAD + TOP + HD / 2); x += c.w; });
-    g.strokeStyle = '#D6E4EE'; g.lineWidth = 1;
-    spec.marks.forEach(m => { g.beginPath(); g.moveTo(PAD, y(m) + .5); g.lineTo(W - PAD, y(m) + .5); g.stroke(); g.fillStyle = '#5C6B78'; g.font = `700 12px ${FONT}`; g.fillText(fmt(m), PAD + TW / 2, y(m) + 12); });
+    g.strokeStyle = '#D6E7DC'; g.lineWidth = 1;
+    spec.marks.forEach(m => { g.beginPath(); g.moveTo(PAD, y(m) + .5); g.lineTo(W - PAD, y(m) + .5); g.stroke(); g.fillStyle = '#5A6F62'; g.font = `700 12px ${FONT}`; g.fillText(fmt(m), PAD + TW / 2, y(m) + 12); });
     xs.concat([x]).forEach(v => { g.beginPath(); g.moveTo(v + .5, PAD + TOP + HD); g.lineTo(v + .5, H - PAD); g.stroke(); });
     g.strokeRect(PAD + .5, PAD + TOP + .5, W - PAD * 2 - 1, H - PAD * 2 - TOP - 1);
     g.textAlign = 'left'; g.textBaseline = 'top';
@@ -580,18 +580,18 @@ ${DEMO ? '' : '<button type="button" class="btn big" id="m-out">나가기</butto
     };
     const secs = [1, 2].map(c => ({ c, rows: calRows(c, sun).map(ds => { const C = ds.map((x, i) => x.getMonth() === c - 1 ? { x, ...cell(x, i) } : null); return { C, h: Math.max(...C.map(z => z ? z.h : 0)) }; }) }));
     const TOP = 118, HD = 62, WD = 38, SG = 30, H = M + TOP + secs.reduce((a, s) => a + HD + WD + GAP + s.rows.reduce((q, r) => q + r.h + GAP, 0) + SG, 0) - SG + M - GAP, R = 2;
-    cv.width = W * R; cv.height = Math.round(H * R); g.scale(R, R); g.fillStyle = '#EDF5FB'; g.fillRect(0, 0, W, H); g.textBaseline = 'top';
-    g.fillStyle = '#1E5B8C'; F(700, 24); g.fillText('2027 겨울', M, M); g.fillStyle = '#16324A'; F(800, 50); g.fillText('엘뮤 작곡 캠프 일정', M - 2, M + 34);
+    cv.width = W * R; cv.height = Math.round(H * R); g.scale(R, R); g.fillStyle = '#E9F8EF'; g.fillRect(0, 0, W, H); g.textBaseline = 'top';
+    g.fillStyle = '#036840'; F(700, 24); g.fillText('2027 겨울', M, M); g.fillStyle = '#0B3923'; F(800, 50); g.fillText('엘뮤 작곡 캠프 일정', M - 2, M + 34);
     let y = M + TOP;
     secs.forEach(s => {
-      g.textAlign = 'left'; g.fillStyle = '#16324A'; F(800, 38); g.fillText(`${s.c}월`, M, y + 8); const mw = g.measureText(`${s.c}월`).width; g.fillStyle = '#5C6B78'; F(600, 21); g.fillText(`${md(dateOf(s.c, 1, 0))} – ${md(dateOf(s.c, CAMPS[s.c].weeks, 4))} · ${CAMPS[s.c].weeks}주`, M + mw + 14, y + 22); y += HD;
-      cw.forEach((w, i) => { rr(g, xs[i], y, w, WD, 9); g.fillStyle = '#1E5B8C'; g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; F(700, 20); g.fillText('월화수목금토일'[i], xs[i] + w / 2, y + 9); }); g.textAlign = 'left'; y += WD + GAP;
+      g.textAlign = 'left'; g.fillStyle = '#0B3923'; F(800, 38); g.fillText(`${s.c}월`, M, y + 8); const mw = g.measureText(`${s.c}월`).width; g.fillStyle = '#5A6F62'; F(600, 21); g.fillText(`${md(dateOf(s.c, 1, 0))} – ${md(dateOf(s.c, CAMPS[s.c].weeks, 4))} · ${CAMPS[s.c].weeks}주`, M + mw + 14, y + 22); y += HD;
+      cw.forEach((w, i) => { rr(g, xs[i], y, w, WD, 9); g.fillStyle = '#036840'; g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; F(700, 20); g.fillText('월화수목금토일'[i], xs[i] + w / 2, y + 9); }); g.textAlign = 'left'; y += WD + GAP;
       s.rows.forEach(r => {
         r.C.forEach((z, i) => {
-          if (!z) return; rr(g, xs[i], y, cw[i], r.h, 11); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#D6E4EE'; g.lineWidth = 1; g.stroke();
-          g.fillStyle = HOLI[isoOf(z.x)] || !z.x.getDay() ? '#C8102E' : '#16324A'; F(800, 25); g.fillText(String(z.x.getDate()), xs[i] + P, y + 11);
+          if (!z) return; rr(g, xs[i], y, cw[i], r.h, 11); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#D6E7DC'; g.lineWidth = 1; g.stroke();
+          g.fillStyle = HOLI[isoOf(z.x)] || !z.x.getDay() ? '#C8102E' : '#0B3923'; F(800, 25); g.fillText(String(z.x.getDate()), xs[i] + P, y + 11);
           z.out.forEach(o => {
-            if (o.s) { g.fillStyle = '#3F5566'; F(500, 19); g.fillText(o.s, xs[i] + P, y + o.y); return; }
+            if (o.s) { g.fillStyle = '#3D5A49'; F(500, 19); g.fillText(o.s, xs[i] + P, y + o.y); return; }
             rr(g, xs[i] + 5, y + o.y, cw[i] - 10, o.bh, 8); g.fillStyle = o.c[1]; g.fill(); g.fillStyle = o.c[2]; let ty = y + o.y + 9;
             F(700, 20); o.a.forEach(t => { g.fillText(t, xs[i] + P + 2, ty); ty += 26; }); F(500, 16.5); o.b.forEach(t => { g.fillText(t, xs[i] + P + 2, ty); ty += 22; });
           });

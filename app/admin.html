@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>엘뮤 캠프 시간표 · 관리자용</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1E5B8C">
+<meta name="theme-color" content="#036840">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <meta property="og:description" content="관리자 비밀번호로 열어요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{color-scheme:light;--ink:#16324A;--navy:#1E5B8C;--sky:#EAF4FB;--soft:#F4F9FD;--line:#D6E4EE;--line2:#B9CFDF;--mute:#5C6B78;--red:#C4002B;--redbg:#FDE8EA;--ok:#17724A;--okbg:#E6F3EC;--ph:80px}
+:root{color-scheme:light;--ink:#0B3923;--navy:#036840;--sky:#E6F8EC;--soft:#F2FBF5;--line:#D6E7DC;--line2:#B8D3C2;--mute:#5A6F62;--red:#C4002B;--redbg:#FDE8EA;--ok:#17724A;--okbg:#E6F3EC;--ph:80px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#fff;color:var(--ink);font:15px/1.45 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
@@ -38,19 +38,19 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #lock img{width:190px;height:88px;object-fit:contain}
 #lock .tag{margin-top:20px;font-size:13px;font-weight:800;border-radius:999px;padding:5px 14px;background:#fff;color:var(--navy)}
 #lock h1{margin:12px 0 0;font-size:26px;font-weight:800}
-#lock .sub{margin:6px 0 0;color:#4A5A68}
-#lk-form{margin-top:44px;width:100%;max-width:420px;background:#fff;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 24px rgb(22 50 74/.08)}
+#lock .sub{margin:6px 0 0;color:#485E50}
+#lk-form{margin-top:44px;width:100%;max-width:420px;background:#fff;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 24px rgb(11 57 35/.08)}
 #lk-form label{font-size:14px;font-weight:700}
 #lk-pw{height:52px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;font-size:16px;width:100%}
-#lk-form .keep{display:flex;align-items:center;gap:8px;font-weight:500;color:#4A5A68;min-height:44px}
+#lk-form .keep{display:flex;align-items:center;gap:8px;font-weight:500;color:#485E50;min-height:44px}
 #lk-form .keep input{width:20px;height:20px}
 #lk-err{color:var(--red);font-size:14px;min-height:20px;margin:0}
 /* 관리자용은 한눈에 다르게: 위쪽이 남색 */
 [data-page=admin] #lock{border-top:12px solid var(--navy)}
 [data-page=admin] #lock .tag{background:var(--navy);color:#fff}
 [data-page=admin] .top{background:var(--navy);color:#fff;padding-bottom:10px;margin-bottom:8px}
-[data-page=admin] .brand span{color:#CFE3F2}
-[data-page=admin] #state{color:#CFE3F2}
+[data-page=admin] .brand span{color:#CEE7D7}
+[data-page=admin] #state{color:#CEE7D7}
 [data-page=admin] #state.err{color:#FFD9DE}
 [data-page=admin] #role{background:#fff;color:var(--navy)}
 
@@ -73,7 +73,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .days button b{font-size:16px;font-weight:800}
 .days button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .days button.today:not([aria-pressed=true]){border-color:var(--navy);color:var(--navy)}
-.days button.none:not([aria-pressed=true]) b{color:#9AA8B3;font-weight:500}
+.days button.none:not([aria-pressed=true]) b{color:#99ABA0;font-weight:500}
 .sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 16px 8px;min-height:40px}
 .sum .txt{font-size:13px;color:var(--mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:0 12px;height:32px;border:0;white-space:nowrap}
@@ -81,7 +81,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pill.bad{color:var(--red);background:var(--redbg)}
 .sum .btn{height:36px;padding:0 12px;font-size:13px;border-radius:10px}
 .who{display:flex;gap:8px;padding:0 16px 8px}
-#full{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--sky);border-radius:12px;padding:4px;margin:0 16px 8px}#full[hidden]{display:none}#full button{height:40px;border:0;border-radius:9px;background:none;font-size:14.5px;font-weight:700;color:#4A5A68;padding:0}#full button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(22 50 74/.2)}#main .wh{background:var(--soft);min-height:100%;align-content:start}
+#full{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--sky);border-radius:12px;padding:4px;margin:0 16px 8px}#full[hidden]{display:none}#full button{height:40px;border:0;border-radius:9px;background:none;font-size:14.5px;font-weight:700;color:#485E50;padding:0}#full button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(11 57 35/.2)}#main .wh{background:var(--soft);min-height:100%;align-content:start}
 #site{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}#site[hidden]{display:none}#site .sb{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid var(--line)}#site .sb button{height:44px;border:0;background:none;color:var(--navy);font-size:16px;font-weight:800;padding:0 6px}#site .sb b{font-size:15px;color:var(--mute);font-weight:600}#site iframe{flex:1 1 auto;min-height:0;width:100%;height:100%;border:0;display:block}
 .who select{flex:1;height:44px;border:2px solid var(--navy);border-radius:12px;padding:0 10px;font-size:16px;font-weight:800;background:#fff}
 #main{flex:1;overflow:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;position:relative}
@@ -111,7 +111,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cg .cd{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 2px 4px;min-height:78px;font-size:clamp(9.5px,2.72vw,13.5px);line-height:1.28;letter-spacing:-.04em;overflow-wrap:anywhere}
 .cg .cd.no{background:transparent;border-color:transparent;min-height:0}.cg .cd.today{border:2px solid var(--navy)}
 .cg .cd>b{display:block;font-size:14px;font-weight:800;padding:0 2px;letter-spacing:0}.cg .cd>b.h{color:var(--red)}
-.cg .cd span{display:block;padding:0 2px;color:#3F5566;font-weight:500}.cg .cd span.sp{margin-top:3px;border-radius:5px;padding:2px;background:var(--f);color:var(--t);font-weight:700}
+.cg .cd span{display:block;padding:0 2px;color:#3D5A49;font-weight:500}.cg .cd span.sp{margin-top:3px;border-radius:5px;padding:2px;background:var(--f);color:var(--t);font-weight:700}
 .cg .cd small{display:none;font-weight:500;font-size:11.5px}
 .cal-s{margin:14px 4px 0;font-size:12px;color:var(--mute)}
 @media (min-width:640px){#cal{padding:18px 20px 30px}.cg{gap:6px}.cg .cd{padding:6px;min-height:104px;letter-spacing:-.02em}.cg .cd span.sp{padding:3px 6px}.cg .cd small{display:block}}
@@ -132,12 +132,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tabs button i{width:28px;height:4px;border-radius:2px}
 .tabs button[aria-pressed=true]{color:var(--navy);font-weight:800}
 .tabs button[aria-pressed=true] i{background:var(--navy)}
-#fab{position:absolute;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:28px;line-height:1;box-shadow:0 6px 16px rgb(22 50 74/.3);z-index:5}
+#fab{position:absolute;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:28px;line-height:1;box-shadow:0 6px 16px rgb(11 57 35/.3);z-index:5}
 #toast{position:absolute;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;z-index:9;text-align:center}
 
 /* 아래에서 올라오는 창 */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92%;border-radius:24px 24px 0 0;color:var(--ink);background:#fff}
-dialog::backdrop{background:rgb(22 50 74/.5)}
+dialog::backdrop{background:rgb(11 57 35/.5)}
 .sh{padding:18px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sh-h h2{margin:0;font-size:20px;font-weight:800}
@@ -149,8 +149,8 @@ dialog::backdrop{background:rgb(22 50 74/.5)}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
 .fld input,.fld select{height:48px;border:1px solid var(--line2);border-radius:12px;padding:0 10px;font-size:15px;font-weight:500;color:var(--ink);background:#fff;width:100%}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--sky);border-radius:12px;padding:4px}
-.seg button{height:44px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:700;color:#4A5A68}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(22 50 74/.2)}
+.seg button{height:44px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:700;color:#485E50}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(11 57 35/.2)}
 .note{font-size:13px;font-weight:700;border-radius:10px;padding:10px 12px}
 .note.ok{color:var(--ok);background:var(--okbg)}
 .note.bad{color:var(--red);background:var(--redbg)}
@@ -227,8 +227,8 @@ a.btn{color:var(--ink);display:flex;align-items:center;justify-content:center;te
 <dialog id="dlg"><div class="sh" id="dlg-b"></div></dialog>
 <script src="../config.js"></script>
 <script src="../sup.js?v=20261229d"></script>
-<script src="../grp.js?v=20261231d"></script>
-<script src="../whole.js?v=20261231d"></script>
-<script src="app.js?v=20261231d"></script>
+<script src="../grp.js?v=20261231e"></script>
+<script src="../whole.js?v=20261231e"></script>
+<script src="app.js?v=20261231e"></script>
 </body>
 </html>
